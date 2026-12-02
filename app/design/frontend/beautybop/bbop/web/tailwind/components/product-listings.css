@@ -2,3 +2,74 @@
 .block-wishlist {
     display: none;
 }
+
+.block-compare,
+.block-wishlist {
+    display: none;
+}
+
+/* Product listing - review alignment */
+
+.products-grid .bb-product-rating {
+    display: flex;
+    align-items: center;
+    min-height: 28px !important;
+    margin: 2px 0 !important;
+}
+
+.products-grid .bb-product-rating .product-reviews-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 !important;
+    width: 100%;
+}
+
+.products-grid .bb-product-rating .rating-summary {
+    margin: 0 !important;
+}
+
+.products-grid .bb-product-rating .rating-result {
+    width: 75px;
+}
+
+.products-grid .bb-product-rating .rating-result::before,
+.products-grid .bb-product-rating .rating-result > span::before {
+    font-size: 14px !important;
+    letter-spacing: 0 !important;
+    line-height: 20px !important;
+}
+
+.products-grid .bb-product-rating .rating-result > span::before {
+    color: #d4a017 !important;
+}
+
+.products-grid .bb-product-rating .reviews-actions {
+    margin: 0 !important;
+    font-size: 12px;
+}
+
+.products-grid .bb-product-rating .reviews-actions a {
+    color: #64748b;
+}
+
+/* Product listing - price */
+
+.products-grid .product-item .price-box {
+    margin: 4px 0 6px !important;
+}
+
+.products-grid .product-item .price-box .price {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+/* Product listing - stock and actions */
+
+.products-grid .product-item-actions {
+    margin: 0 !important;
+}
+
+.products-grid .product-item .stock {
+    margin: 4px 0 8px !important;
+}

@@ -108,7 +108,9 @@ $position = ' style="left:' . $productImage->getWidth() . 'px;top:' . $productIm
 
 </strong>
 
-<?= $block->getReviewsSummaryHtml($_product, $templateType) ?>
+<div class="bb-product-rating">
+    <?= $block->getReviewsSummaryHtml($_product, $templateType) ?>
+</div>
 <?= $block->getProductPrice($_product) ?>
 <?= $block->getProductDetailsHtml($_product) ?>
 

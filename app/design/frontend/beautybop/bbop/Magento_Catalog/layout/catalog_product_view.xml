@@ -139,7 +139,7 @@
                     </arguments>
                 </block>
             </container>
-            <block class="Magento\Catalog\Block\Product\View\Details" name="product.info.details" template="Magento_Catalog::product/view/details.phtml" after="product.info.media">
+            <referenceBlock name="product.info.details" template="Magento_Catalog::product/view/details.phtml">
                 <block class="Magento\Catalog\Block\Product\View\Description" name="product.info.description" as="description" template="Magento_Catalog::product/view/attribute.phtml" group="detailed_info">
                     <arguments>
                         <argument name="at_call" xsi:type="string">getDescription</argument>
@@ -156,7 +156,7 @@
                         <argument name="sort_order" xsi:type="string">20</argument>
                     </arguments>
                 </block>
-            </block>
+            </referenceBlock>
             <block class="Magento\Cookie\Block\RequireCookie" name="require-cookie" template="Magento_Cookie::require_cookie.phtml">
                 <arguments>
                     <argument name="triggers" xsi:type="array">
