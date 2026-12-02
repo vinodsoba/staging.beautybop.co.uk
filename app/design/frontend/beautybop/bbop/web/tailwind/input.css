@@ -44,6 +44,9 @@
 @import "./pages/contact.css";
 @import "./pages/policy.css";
 
+/* Category Content */
+@import "./components/category-content.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

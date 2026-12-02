@@ -1,0 +1,24 @@
+<?php
+/**
+ * BeautyBop category long description.
+ *
+ * @var $block \Magento\Catalog\Block\Category\View
+ */
+
+$category = $block->getCurrentCategory();
+$longDescription = $category
+    ? trim((string) $category->getData('c001'))
+    : '';
+?>
+
+<?php if ($longDescription !== ''): ?>
+    <div class="category-long-description mt-10 mb-8">
+        <?= /* @noEscape */ $this->helper(
+            \Magento\Catalog\Helper\Output::class
+        )->categoryAttribute(
+            $category,
+            $longDescription,
+            'c001'
+        ) ?>
+    </div>
+<?php endif; ?>
