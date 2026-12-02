@@ -39,6 +39,11 @@
                     </action>
                 </block>
             </block>
+            <!-- BeautyBop category long description -->
+            <block class="Magento\Catalog\Block\Category\View"
+                name="category.long.description"
+                template="Magento_Catalog::category/long-description.phtml"
+                after="category.products"/>
             <block class="Magento\Cookie\Block\RequireCookie" name="require-cookie" template="Magento_Cookie::require_cookie.phtml">
                 <arguments>
                     <argument name="triggers" xsi:type="array">
