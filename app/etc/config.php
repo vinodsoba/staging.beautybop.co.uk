@@ -331,6 +331,7 @@ return [
         'BeautyBop_Base' => 1,
         'BeautyBop_Cookie' => 1,
         'BeautyBop_Core' => 1,
+        'BeautyBop_CustomerReviews' => 1,
         'BeautyBop_Developer' => 1,
         'BeautyBop_Email' => 1,
         'BeautyBop_FooterBlock' => 1,
