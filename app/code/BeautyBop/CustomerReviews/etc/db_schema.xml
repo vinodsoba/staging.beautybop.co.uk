@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!-- Customer review invitations -->
+    <table name="beautybop_review_request"
+           resource="default"
+           engine="innodb"
+           comment="BeautyBop Customer Review Requests">
+
+        <column xsi:type="int" name="request_id"
+                unsigned="true" nullable="false"
+                identity="true" comment="Request ID"/>
+
+        <column xsi:type="int" name="order_id"
+                unsigned="true" nullable="false"
+                comment="Magento Order ID"/>
+
+        <column xsi:type="smallint" name="store_id"
+                unsigned="true" nullable="false"
+                comment="Store ID"/>
+
+        <column xsi:type="varchar" name="token_hash"
+                length="64" nullable="false"
+                comment="Hashed Review Token"/>
+
+        <column xsi:type="varchar" name="status"
+                length="20" nullable="false"
+                default="pending" comment="Request Status"/>
+
+        <column xsi:type="timestamp" name="created_at"
+                nullable="false" on_update="false"
+                default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+
+        <column xsi:type="datetime" name="sent_at"
+                nullable="true" comment="Email Sent At"/>
+
+        <column xsi:type="datetime" name="expires_at"
+                nullable="false" comment="Token Expiry"/>
+
+        <column xsi:type="datetime" name="completed_at"
+                nullable="true" comment="Completed At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="request_id"/>
+        </constraint>
+
+        <constraint xsi:type="unique"
+                    referenceId="BB_REVIEW_REQUEST_TOKEN_UNQ">
+            <column name="token_hash"/>
+        </constraint>
+
+        <constraint xsi:type="unique"
+                    referenceId="BB_REVIEW_REQUEST_ORDER_UNQ">
+            <column name="order_id"/>
+        </constraint>
+
+        <index referenceId="BB_REVIEW_REQUEST_STATUS_IDX"
+               indexType="btree">
+            <column name="status"/>
+        </index>
+
+        <index referenceId="BB_REVIEW_REQUEST_EXPIRY_IDX"
+               indexType="btree">
+            <column name="expires_at"/>
+        </index>
+
+    </table>
+
+    <!-- Individual purchased products -->
+    <table name="beautybop_review_item"
+           resource="default"
+           engine="innodb"
+           comment="BeautyBop Review Request Items">
+
+        <column xsi:type="int" name="item_id"
+                unsigned="true" nullable="false"
+                identity="true" comment="Review Item ID"/>
+
+        <column xsi:type="int" name="request_id"
+                unsigned="true" nullable="false"
+                comment="Review Request ID"/>
+
+        <column xsi:type="int" name="order_item_id"
+                unsigned="true" nullable="false"
+                comment="Magento Order Item ID"/>
+
+        <column xsi:type="int" name="product_id"
+                unsigned="true" nullable="false"
+                comment="Magento Product ID"/>
+
+        <column xsi:type="bigint" name="review_id"
+                unsigned="true" nullable="true"
+                comment="Magento Review ID"/>
+
+        <column xsi:type="datetime" name="submitted_at"
+                nullable="true" comment="Review Submitted At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="item_id"/>
+        </constraint>
+
+        <constraint xsi:type="foreign"
+                    referenceId="BB_REVIEW_ITEM_REQUEST_FK"
+                    table="beautybop_review_item"
+                    column="request_id"
+                    referenceTable="beautybop_review_request"
+                    referenceColumn="request_id"
+                    onDelete="CASCADE"/>
+
+        <constraint xsi:type="foreign"
+                    referenceId="BB_REVIEW_ITEM_REVIEW_FK"
+                    table="beautybop_review_item"
+                    column="review_id"
+                    referenceTable="review"
+                    referenceColumn="review_id"
+                    onDelete="SET NULL"/>
+
+        <constraint xsi:type="unique"
+                    referenceId="BB_REVIEW_ITEM_ORDER_ITEM_UNQ">
+            <column name="order_item_id"/>
+        </constraint>
+
+        <constraint xsi:type="unique"
+                    referenceId="BB_REVIEW_ITEM_PRODUCT_UNQ">
+            <column name="request_id"/>
+            <column name="product_id"/>
+        </constraint>
+
+    </table>
+
+    <!-- Customer service feedback -->
+    <table name="beautybop_service_review"
+           resource="default"
+           engine="innodb"
+           comment="BeautyBop Customer Service Reviews">
+
+        <column xsi:type="int" name="service_review_id"
+                unsigned="true" nullable="false"
+                identity="true" comment="Service Review ID"/>
+
+        <column xsi:type="int" name="request_id"
+                unsigned="true" nullable="false"
+                comment="Review Request ID"/>
+
+        <column xsi:type="smallint" name="service_rating"
+                unsigned="true" nullable="false"
+                comment="Customer Service Rating"/>
+
+        <column xsi:type="smallint" name="delivery_rating"
+                unsigned="true" nullable="false"
+                comment="Delivery Rating"/>
+
+        <column xsi:type="smallint" name="overall_rating"
+                unsigned="true" nullable="false"
+                comment="Overall Experience Rating"/>
+
+        <column xsi:type="text" name="comment"
+                nullable="true" comment="Customer Feedback"/>
+
+        <column xsi:type="varchar" name="status"
+                length="20" nullable="false"
+                default="pending" comment="Moderation Status"/>
+
+        <column xsi:type="timestamp" name="created_at"
+                nullable="false" on_update="false"
+                default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="service_review_id"/>
+        </constraint>
+
+        <constraint xsi:type="foreign"
+                    referenceId="BB_SERVICE_REVIEW_REQUEST_FK"
+                    table="beautybop_service_review"
+                    column="request_id"
+                    referenceTable="beautybop_review_request"
+                    referenceColumn="request_id"
+                    onDelete="CASCADE"/>
+
+        <constraint xsi:type="unique"
+                    referenceId="BB_SERVICE_REVIEW_REQUEST_UNQ">
+            <column name="request_id"/>
+        </constraint>
+
+    </table>
+
+</schema>
