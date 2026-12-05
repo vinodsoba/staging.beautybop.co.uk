@@ -47,7 +47,20 @@ class ReviewSession
             return false;
         }
 
+        $previousSessionId = session_id();
+
         $this->session->regenerateId();
+
+        $currentSessionId = session_id();
+
+        if (session_status() !== PHP_SESSION_ACTIVE ||
+            $previousSessionId === '' ||
+            $currentSessionId === '' ||
+            $previousSessionId === $currentSessionId) {
+            $this->clear();
+
+            return false;
+        }
 
         $this->session->setData(self::SESSION_KEY, [
             'request_id' => (int) $request['request_id'],
