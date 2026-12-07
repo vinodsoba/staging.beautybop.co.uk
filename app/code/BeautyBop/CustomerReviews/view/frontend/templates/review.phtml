@@ -1,0 +1,108 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+
+<div class="min-h-screen bg-gray-50 py-8 px-4 sm:py-12">
+
+    <div class="max-w-2xl mx-auto">
+
+        <!-- Branding -->
+        <header class="text-center mb-8">
+
+            <img
+                src="<?= $escaper->escapeUrl(
+                    $block->getViewFileUrl('images/logo.png')
+                ) ?>"
+                alt="BeautyBop"
+                width="594"
+                height="117"
+                class="w-48 sm:w-56 h-auto mx-auto"
+            />
+
+            <p class="text-xs uppercase tracking-widest text-gray-500 mt-2">
+                Customer Reviews
+            </p>
+
+        </header>
+
+        <!-- Introduction -->
+        <section class="bg-white rounded-xl border border-gray-200
+                        shadow-sm p-6 sm:p-8 mb-6 text-center">
+
+            <h1 class="text-2xl sm:text-3xl font-semibold
+                       text-gray-900 mb-4">
+                How was your experience?
+            </h1>
+
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                Thank you for shopping with BeautyBop.
+                We would love to hear your feedback about your purchase
+                and your shopping experience.
+            </p>
+
+        </section>
+
+        <!-- Product review -->
+        <section class="bg-white rounded-xl border border-gray-200
+                        shadow-sm p-6 sm:p-8 mb-6">
+
+            <h2 class="text-xl font-semibold text-gray-900 mb-2">
+                Review your purchase
+            </h2>
+
+            <p class="text-sm text-gray-600">
+                Tell us what you thought of your purchased products.
+            </p>
+
+            <div class="mt-6 p-6 rounded-lg bg-gray-50
+                        border border-dashed border-gray-300">
+
+                <p class="text-sm text-gray-500 text-center">
+                    Purchased products will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Service review -->
+        <section class="bg-white rounded-xl border border-gray-200
+                        shadow-sm p-6 sm:p-8 mb-6">
+
+            <h2 class="text-xl font-semibold text-gray-900 mb-2">
+                Review our service
+            </h2>
+
+            <p class="text-sm text-gray-600">
+                Help us improve your BeautyBop shopping experience.
+            </p>
+
+            <div class="mt-6 p-6 rounded-lg bg-gray-50
+                        border border-dashed border-gray-300">
+
+                <p class="text-sm text-gray-500 text-center">
+                    Service and delivery ratings will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-4">
+
+            <p class="text-xs text-gray-500 mb-3">
+                Secure customer review. No login required.
+            </p>
+
+            <a href="<?= $escaper->escapeUrl($block->getUrl('')) ?>"
+               class="text-sm text-gray-700 underline">
+                Return to BeautyBop
+            </a>
+
+        </footer>
+
+    </div>
+
+</div>

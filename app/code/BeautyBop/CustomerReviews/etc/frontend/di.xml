@@ -15,4 +15,11 @@
         </arguments>
     </type>
 
+
+    <type name="Magento\Framework\View\Page\Config">
+        <plugin name="beautybop_customer_reviews_exclude_head_includes"
+                type="BeautyBop\CustomerReviews\Plugin\ExcludeHeadIncludes"
+                sortOrder="100"/>
+    </type>
+
 </config>

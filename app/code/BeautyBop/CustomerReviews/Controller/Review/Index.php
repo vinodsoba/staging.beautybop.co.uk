@@ -10,12 +10,14 @@ use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\Result\RawFactory;
 use Magento\Framework\Controller\Result\RedirectFactory;
 use Magento\Framework\UrlInterface;
+use Magento\Framework\View\Result\PageFactory;
 use Magento\Store\Model\StoreManagerInterface;
 
 class Index implements HttpGetActionInterface
 {
     private RequestInterface $request;
     private RawFactory $rawFactory;
+    private PageFactory $pageFactory;
     private RedirectFactory $redirectFactory;
     private UrlInterface $urlBuilder;
     private StoreManagerInterface $storeManager;
@@ -24,6 +26,7 @@ class Index implements HttpGetActionInterface
     public function __construct(
         RequestInterface $request,
         RawFactory $rawFactory,
+        PageFactory $pageFactory,
         RedirectFactory $redirectFactory,
         UrlInterface $urlBuilder,
         StoreManagerInterface $storeManager,
@@ -31,6 +34,7 @@ class Index implements HttpGetActionInterface
     ) {
         $this->request = $request;
         $this->rawFactory = $rawFactory;
+        $this->pageFactory = $pageFactory;
         $this->redirectFactory = $redirectFactory;
         $this->urlBuilder = $urlBuilder;
         $this->storeManager = $storeManager;
@@ -90,9 +94,7 @@ class Index implements HttpGetActionInterface
                 'Your review invitation is invalid or has expired.'
             );
         } else {
-            $result->setContents(
-                'BeautyBop review invitation authorised.'
-            );
+            $result = $this->pageFactory->create();
         }
 
         return $this->applySecurityHeaders($result);
