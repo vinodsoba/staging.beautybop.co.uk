@@ -39,13 +39,11 @@ class ReviewUrl
         $store = $this->storeManager->getStore($storeId);
 
         return $store->getUrl(
-            'customerreviews/review/index',
+            'customerreviews/review/start',
             [
                 '_secure' => true,
                 '_nosid' => true,
-                '_query' => [
-                    'token' => $rawToken
-                ]
+                '_fragment' => $rawToken
             ]
         );
     }

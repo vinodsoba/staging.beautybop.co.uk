@@ -6,37 +6,25 @@ namespace BeautyBop\CustomerReviews\Controller\Review;
 
 use BeautyBop\CustomerReviews\Model\ReviewSession;
 use Magento\Framework\App\Action\HttpGetActionInterface;
-use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\Result\RawFactory;
-use Magento\Framework\Controller\Result\RedirectFactory;
-use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Result\PageFactory;
 use Magento\Store\Model\StoreManagerInterface;
 
 class Index implements HttpGetActionInterface
 {
-    private RequestInterface $request;
     private RawFactory $rawFactory;
     private PageFactory $pageFactory;
-    private RedirectFactory $redirectFactory;
-    private UrlInterface $urlBuilder;
     private StoreManagerInterface $storeManager;
     private ReviewSession $reviewSession;
 
     public function __construct(
-        RequestInterface $request,
         RawFactory $rawFactory,
         PageFactory $pageFactory,
-        RedirectFactory $redirectFactory,
-        UrlInterface $urlBuilder,
         StoreManagerInterface $storeManager,
         ReviewSession $reviewSession
     ) {
-        $this->request = $request;
         $this->rawFactory = $rawFactory;
         $this->pageFactory = $pageFactory;
-        $this->redirectFactory = $redirectFactory;
-        $this->urlBuilder = $urlBuilder;
         $this->storeManager = $storeManager;
         $this->reviewSession = $reviewSession;
     }
@@ -46,35 +34,6 @@ class Index implements HttpGetActionInterface
         $storeId = (int) $this->storeManager
             ->getStore()
             ->getId();
-
-        $token = $this->request->getParam('token');
-
-        if ($token !== null) {
-            if (is_string($token)) {
-                $this->reviewSession->authorise(
-                    $token,
-                    $storeId
-                );
-            } else {
-                $this->reviewSession->clear();
-            }
-
-            $result = $this->redirectFactory->create();
-
-            $result->setUrl(
-                $this->urlBuilder->getUrl(
-                    'customerreviews/review/index',
-                    [
-                        '_secure' => true,
-                        '_nosid' => true
-                    ]
-                )
-            );
-
-            $result->setHttpResponseCode(303);
-
-            return $this->applySecurityHeaders($result);
-        }
 
         $authorisedRequest = $this->reviewSession
             ->getAuthorisedRequest($storeId);
