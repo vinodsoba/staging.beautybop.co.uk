@@ -24,7 +24,7 @@
 
         <!-- Customer review page -->
         <referenceContainer name="content">
-            <block class="Magento\Framework\View\Element\Template"
+            <block class="BeautyBop\CustomerReviews\Block\Review"
                    name="beautybop.customer.review.form"
                    template="BeautyBop_CustomerReviews::review.phtml"
                    cacheable="false"/>

@@ -46,6 +46,7 @@
 
 /* Category Content */
 @import "./components/category-content.css";
+@import "./components/customer-reviews.css";
 
 @tailwind base;
 @tailwind components;
