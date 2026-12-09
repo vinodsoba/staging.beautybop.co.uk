@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace BeautyBop\CustomerReviews\Block;
 
 use BeautyBop\CustomerReviews\Model\ReviewProducts;
+use BeautyBop\CustomerReviews\Model\ReviewRatings;
 use Magento\Catalog\Api\ProductRepositoryInterface;
 use Magento\Catalog\Helper\Image;
 use Magento\Framework\Exception\NoSuchEntityException;
@@ -14,15 +15,18 @@ use Magento\Store\Model\StoreManagerInterface;
 class Review extends Template
 {
     private ReviewProducts $reviewProducts;
+    private ReviewRatings $reviewRatings;
     private ProductRepositoryInterface $productRepository;
     private Image $imageHelper;
     private StoreManagerInterface $storeManager;
 
     private ?array $products = null;
+    private ?array $ratings = null;
 
     public function __construct(
         Template\Context $context,
         ReviewProducts $reviewProducts,
+        ReviewRatings $reviewRatings,
         ProductRepositoryInterface $productRepository,
         Image $imageHelper,
         StoreManagerInterface $storeManager,
@@ -31,9 +35,19 @@ class Review extends Template
         parent::__construct($context, $data);
 
         $this->reviewProducts = $reviewProducts;
+        $this->reviewRatings = $reviewRatings;
         $this->productRepository = $productRepository;
         $this->imageHelper = $imageHelper;
         $this->storeManager = $storeManager;
+    }
+
+    public function getReviewRatings(): array
+    {
+        if ($this->ratings === null) {
+            $this->ratings = $this->reviewRatings->getRatings();
+        }
+
+        return $this->ratings;
     }
 
     public function getReviewProducts(): array

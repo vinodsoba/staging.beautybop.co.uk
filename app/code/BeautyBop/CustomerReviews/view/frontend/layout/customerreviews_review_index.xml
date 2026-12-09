@@ -18,6 +18,9 @@
         <referenceBlock name="page.main.title" remove="true"/>
         <referenceBlock name="breadcrumbs" remove="true"/>
 
+        <!-- Remove unused customer authentication popup -->
+        <referenceBlock name="authentication-popup" remove="true"/>
+
         <referenceContainer name="header.container" remove="true"/>
         <referenceContainer name="footer-container" remove="true"/>
         <referenceContainer name="page.flex.wrapper" remove="true"/>

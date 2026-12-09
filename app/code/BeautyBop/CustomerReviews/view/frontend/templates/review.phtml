@@ -3,10 +3,11 @@
 /** @var \Magento\Framework\Escaper $escaper */
 
 $products = $block->getReviewProducts();
+$ratings = $block->getReviewRatings();
 ?>
 <div class="min-h-screen bg-gray-50 py-8 px-4 sm:py-12">
 
-    <div class="max-w-2xl mx-auto">
+    <div class="bb-review-container">
 
         <!-- Branding -->
         <header class="text-center mb-8">
@@ -43,6 +44,8 @@ $products = $block->getReviewProducts();
             </p>
 
         </section>
+
+        <div class="bb-review-grid">
 
         <!-- Product review -->
         <section class="bg-white rounded-xl border border-gray-200
@@ -131,6 +134,145 @@ $products = $block->getReviewProducts();
                                     for review.
                                 </p>
 
+                            <?php elseif (!empty($ratings)): ?>
+
+                                <div class="bb-review-ratings">
+
+                                    <?php foreach ($ratings as $rating): ?>
+
+                                        <?php
+                                        $groupName = sprintf(
+                                            'reviews[%d][ratings][%d]',
+                                            (int) $product['review_item_id'],
+                                            (int) $rating['rating_id']
+                                        );
+                                        ?>
+
+                                        <fieldset class="bb-review-rating-group">
+
+                                            <legend class="bb-review-rating-label">
+                                                <?= $escaper->escapeHtml(
+                                                    $rating['label']
+                                                ) ?>
+                                            </legend>
+
+                                            <div class="bb-review-stars">
+
+                                                <?php foreach (
+                                                    array_reverse($rating['options'])
+                                                    as $option
+                                                ): ?>
+
+                                                    <?php
+                                                    $inputId = sprintf(
+                                                        'review-%d-rating-%d-option-%d',
+                                                        (int) $product['review_item_id'],
+                                                        (int) $rating['rating_id'],
+                                                        (int) $option['option_id']
+                                                    );
+                                                    ?>
+
+                                                    <input
+                                                        type="radio"
+                                                        id="<?= $escaper->escapeHtmlAttr($inputId) ?>"
+                                                        name="<?= $escaper->escapeHtmlAttr($groupName) ?>"
+                                                        value="<?= (int) $option['option_id'] ?>"
+                                                        aria-label="<?= $escaper->escapeHtmlAttr(
+                                                            sprintf('%d out of 5 stars', $option['value'])
+                                                        ) ?>"
+                                                    />
+
+                                                    <label
+                                                        for="<?= $escaper->escapeHtmlAttr($inputId) ?>"
+                                                        title="<?= (int) $option['value'] ?> out of 5 stars">
+
+                                                        <span aria-hidden="true">&#9733;</span>
+
+                                                    </label>
+
+                                                <?php endforeach; ?>
+
+                                            </div>
+
+                                        </fieldset>
+
+                                    <?php endforeach; ?>
+
+                                </div>
+
+                                <?php
+                                $reviewItemId = (int) $product['review_item_id'];
+                                ?>
+
+                                <div class="bb-review-fields">
+
+                                    <div class="bb-review-field">
+
+                                        <label for="review-nickname-<?= $reviewItemId ?>">
+                                            Display name
+                                            <span class="bb-review-required">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="review-nickname-<?= $reviewItemId ?>"
+                                            name="reviews[<?= $reviewItemId ?>][nickname]"
+                                            placeholder="Enter your display name"
+                                            maxlength="100"
+                                            required
+                                        />
+
+                                        <p class="bb-review-field-help">
+                                            This name will appear alongside
+                                            your published review.
+                                        </p>
+
+                                    </div>
+
+                                    <div class="bb-review-field">
+
+                                        <label for="review-title-<?= $reviewItemId ?>">
+                                            Review title
+                                            <span class="bb-review-required">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="review-title-<?= $reviewItemId ?>"
+                                            name="reviews[<?= $reviewItemId ?>][title]"
+                                            placeholder="e.g. Lovely fragrance"
+                                            maxlength="255"
+                                            required
+                                        />
+
+                                    </div>
+
+                                    <div class="bb-review-field">
+
+                                        <label for="review-detail-<?= $reviewItemId ?>">
+                                            Your review
+                                            <span class="bb-review-required">*</span>
+                                        </label>
+
+                                        <textarea
+                                            id="review-detail-<?= $reviewItemId ?>"
+                                            name="reviews[<?= $reviewItemId ?>][detail]"
+                                            placeholder="Share your experience with this product..."
+                                            rows="4"
+                                            maxlength="5000"
+                                            required
+                                        ></textarea>
+
+                                    </div>
+
+                                </div>
+
+                            <?php else: ?>
+
+                                <p class="mt-4 text-sm text-gray-500">
+                                    Product ratings are currently unavailable.
+                                </p>
+
                             <?php endif; ?>
 
                         </article>
@@ -167,16 +309,84 @@ $products = $block->getReviewProducts();
                 Help us improve your BeautyBop shopping experience.
             </p>
 
-            <div class="mt-6 p-6 rounded-lg bg-gray-50
-                        border border-dashed border-gray-300">
+            <?php
+            $serviceRatings = [
+                'overall_rating' => 'Overall Shopping Experience',
+                'service_rating' => 'Customer Service',
+                'delivery_rating' => 'Delivery Experience'
+            ];
+            ?>
 
-                <p class="text-sm text-gray-500 text-center">
-                    Service and delivery ratings will appear here.
-                </p>
+            <div class="bb-review-ratings">
+
+                <?php foreach ($serviceRatings as $field => $label): ?>
+
+                    <fieldset class="bb-review-rating-group">
+
+                        <legend class="bb-review-rating-label">
+                            <?= $escaper->escapeHtml($label) ?>
+                        </legend>
+
+                        <div class="bb-review-stars">
+
+                            <?php for ($star = 5; $star >= 1; $star--): ?>
+
+                                <?php
+                                $inputId = 'service-' . $field . '-' . $star;
+                                ?>
+
+                                <input
+                                    type="radio"
+                                    id="<?= $escaper->escapeHtmlAttr($inputId) ?>"
+                                    name="service[<?= $escaper->escapeHtmlAttr($field) ?>]"
+                                    value="<?= (int) $star ?>"
+                                />
+
+                                <label
+                                    for="<?= $escaper->escapeHtmlAttr($inputId) ?>"
+                                    title="<?= (int) $star ?> out of 5 stars"
+                                    aria-label="<?= (int) $star ?> out of 5 stars"
+                                >
+                                    <span aria-hidden="true">&#9733;</span>
+                                </label>
+
+                            <?php endfor; ?>
+
+                        </div>
+
+                    </fieldset>
+
+                <?php endforeach; ?>
+
+            </div>
+
+            <div class="bb-review-fields">
+
+                <div class="bb-review-field">
+
+                    <label for="service-review-comment">
+                        Additional feedback (optional)
+                    </label>
+
+                    <textarea
+                        id="service-review-comment"
+                        name="service[comment]"
+                        placeholder="Tell us about your shopping and delivery experience..."
+                        rows="4"
+                        maxlength="5000"
+                    ></textarea>
+
+                    <p class="bb-review-field-help">
+                        Your feedback helps us improve BeautyBop.
+                    </p>
+
+                </div>
 
             </div>
 
         </section>
+
+        </div>
 
         <!-- Footer -->
         <footer class="text-center py-4">
