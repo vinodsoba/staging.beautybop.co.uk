@@ -145,15 +145,15 @@
                 comment="Review Request ID"/>
 
         <column xsi:type="smallint" name="service_rating"
-                unsigned="true" nullable="false"
+                unsigned="true" nullable="true"
                 comment="Customer Service Rating"/>
 
         <column xsi:type="smallint" name="delivery_rating"
-                unsigned="true" nullable="false"
+                unsigned="true" nullable="true"
                 comment="Delivery Rating"/>
 
         <column xsi:type="smallint" name="overall_rating"
-                unsigned="true" nullable="false"
+                unsigned="true" nullable="true"
                 comment="Overall Experience Rating"/>
 
         <column xsi:type="text" name="comment"

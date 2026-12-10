@@ -49,24 +49,6 @@ class ServiceReviewWriter
             );
         }
 
-        $ratings = [];
-
-        foreach ([
-            'overall_rating',
-            'service_rating',
-            'delivery_rating'
-        ] as $field) {
-            $value = $data[$field] ?? null;
-
-            if (!is_int($value) || $value < 1 || $value > 5) {
-                throw new LocalizedException(
-                    __('Invalid service rating.')
-                );
-            }
-
-            $ratings[$field] = $value;
-        }
-
         $comment = $data['comment'] ?? '';
 
         if (
@@ -79,12 +61,20 @@ class ServiceReviewWriter
             );
         }
 
+        $comment = trim($comment);
+
+        if ($comment === '') {
+            throw new LocalizedException(
+                __('Please enter your service feedback.')
+            );
+        }
+
         $connection->insert($table, [
             'request_id' => $requestId,
-            'overall_rating' => $ratings['overall_rating'],
-            'service_rating' => $ratings['service_rating'],
-            'delivery_rating' => $ratings['delivery_rating'],
-            'comment' => $comment !== '' ? $comment : null,
+            'overall_rating' => null,
+            'service_rating' => null,
+            'delivery_rating' => null,
+            'comment' => $comment,
             'status' => ServiceReview::STATUS_PENDING
         ]);
 

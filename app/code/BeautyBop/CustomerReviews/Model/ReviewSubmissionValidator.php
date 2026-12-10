@@ -140,45 +140,15 @@ class ReviewSubmissionValidator
 
     private function validateService(array $service): ?array
     {
-        $fields = [
-            'overall_rating',
-            'service_rating',
-            'delivery_rating'
-        ];
-
         $comment = $this->getText($service, 'comment', 5000);
 
-        $hasFeedback = $comment !== '';
-
-        foreach ($fields as $field) {
-            if (array_key_exists($field, $service)) {
-                $hasFeedback = true;
-            }
-        }
-
-        if (!$hasFeedback) {
+        if ($comment === '') {
             return null;
         }
 
-        $validated = [];
-
-        foreach ($fields as $field) {
-            $value = $this->getPositiveInteger(
-                $service[$field] ?? null
-            );
-
-            if ($value < 1 || $value > 5) {
-                throw new LocalizedException(
-                    __('Please complete all three service ratings.')
-                );
-            }
-
-            $validated[$field] = $value;
-        }
-
-        $validated['comment'] = $comment;
-
-        return $validated;
+        return [
+            'comment' => $comment
+        ];
     }
 
     private function getText(
