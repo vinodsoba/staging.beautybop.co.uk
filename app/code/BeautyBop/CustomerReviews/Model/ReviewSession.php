@@ -115,6 +115,7 @@ class ReviewSession
         );
 
         if (!$request ||
+            (int) ($authorisation['expires_at'] ?? 0) <= time() ||
             $request['status'] !== ReviewRequest::STATUS_SENT ||
             empty($request['sent_at']) ||
             !empty($request['completed_at']) ||
