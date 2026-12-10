@@ -9,6 +9,8 @@ use Magento\Store\Model\StoreManagerInterface;
 
 class ReviewRatings
 {
+    public const OVERALL_RATING_CODE = 'Overall Product Rating';
+
     public function __construct(
         private readonly CollectionFactory $ratingCollectionFactory,
         private readonly StoreManagerInterface $storeManager
@@ -80,6 +82,10 @@ class ReviewRatings
                 'rating_id' => $ratingId,
                 'label' => (string) (
                     $rating->getRatingCode()
+                ),
+                'required' => (
+                    (string) $rating->getRatingCode()
+                    === self::OVERALL_RATING_CODE
                 ),
                 'options' => $options
             ];

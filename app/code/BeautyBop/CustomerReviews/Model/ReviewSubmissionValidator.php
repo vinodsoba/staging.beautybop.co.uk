@@ -49,12 +49,19 @@ class ReviewSubmissionValidator
         }
 
         $allowedRatings = [];
+        $requiredRatings = [];
 
         foreach ($this->reviewRatings->getRatings() as $rating) {
-            $allowedRatings[$rating['rating_id']] = array_column(
+            $ratingId = (int) $rating['rating_id'];
+
+            $allowedRatings[$ratingId] = array_column(
                 $rating['options'],
                 'option_id'
             );
+
+            if ($rating['required']) {
+                $requiredRatings[] = $ratingId;
+            }
         }
 
         $validated = [];
@@ -69,8 +76,6 @@ class ReviewSubmissionValidator
                 );
             }
 
-            $nickname = $this->getText($review, 'nickname', 100);
-            $title = $this->getText($review, 'title', 255);
             $detail = $this->getText($review, 'detail', 5000);
 
             $ratings = $review['ratings'] ?? [];
@@ -81,32 +86,24 @@ class ReviewSubmissionValidator
                 );
             }
 
-            if (
-                $nickname === ''
-                && $title === ''
-                && $detail === ''
-                && empty($ratings)
-            ) {
+            // Ignore products without any customer feedback.
+            if ($detail === '' && empty($ratings)) {
                 continue;
             }
 
-            if (
-                $nickname === ''
-                || $title === ''
-                || $detail === ''
-            ) {
+            // Fail safely if the mandatory rating is not configured.
+            if (count($requiredRatings) !== 1) {
                 throw new LocalizedException(
-                    __('Please complete all product review fields.')
+                    __('Product ratings are currently unavailable.')
                 );
             }
 
-            if (
-                empty($allowedRatings)
-                || count($ratings) !== count($allowedRatings)
-            ) {
-                throw new LocalizedException(
-                    __('Please complete all product ratings.')
-                );
+            foreach ($requiredRatings as $requiredRatingId) {
+                if (!array_key_exists($requiredRatingId, $ratings)) {
+                    throw new LocalizedException(
+                        __('Please select an overall product rating.')
+                    );
+                }
             }
 
             $validatedRatings = [];
@@ -133,8 +130,6 @@ class ReviewSubmissionValidator
             $validated[] = [
                 'review_item_id' => (int) $itemId,
                 'product_id' => (int) $allowedProducts[$itemId]['product_id'],
-                'nickname' => $nickname,
-                'title' => $title,
                 'detail' => $detail,
                 'ratings' => $validatedRatings
             ];

@@ -17,7 +17,8 @@ class ProductReviewWriter
         private readonly ReviewFactory $reviewFactory,
         private readonly RatingFactory $ratingFactory,
         private readonly ProductRepositoryInterface $productRepository,
-        private readonly ResourceConnection $resourceConnection
+        private readonly ResourceConnection $resourceConnection,
+        private readonly ReviewRatings $reviewRatings
     ) {
     }
 
@@ -61,15 +62,78 @@ class ProductReviewWriter
         $review->setStores([$storeId]);
         $review->setCustomerId(null);
 
-        $review->setNickname($data['nickname']);
-        $review->setTitle($data['title']);
-        $review->setDetail($data['detail']);
+        // Invitation reviews support ratings without written feedback.
+        $comment = $data['detail'] ?? '';
 
-        if ($review->validate() !== true) {
+        if (
+            !is_string($comment)
+            || !mb_check_encoding($comment, 'UTF-8')
+            || mb_strlen($comment, 'UTF-8') > 5000
+        ) {
             throw new LocalizedException(
-                __('Please complete all product review fields.')
+                __('Invalid product review comment.')
             );
         }
+
+        if (
+            !isset($data['ratings'])
+            || !is_array($data['ratings'])
+            || empty($data['ratings'])
+        ) {
+            throw new LocalizedException(
+                __('Please select a product rating.')
+            );
+        }
+
+        $allowedRatings = [];
+        $requiredRatings = [];
+
+        foreach ($this->reviewRatings->getRatings() as $rating) {
+            $ratingId = (int) $rating['rating_id'];
+
+            $allowedRatings[$ratingId] = array_column(
+                $rating['options'],
+                'option_id'
+            );
+
+            if ($rating['required']) {
+                $requiredRatings[] = $ratingId;
+            }
+        }
+
+        if (count($requiredRatings) !== 1) {
+            throw new LocalizedException(
+                __('Product ratings are currently unavailable.')
+            );
+        }
+
+        foreach ($requiredRatings as $ratingId) {
+            if (!array_key_exists($ratingId, $data['ratings'])) {
+                throw new LocalizedException(
+                    __('Please select an overall product rating.')
+                );
+            }
+        }
+
+        foreach ($data['ratings'] as $ratingId => $optionId) {
+            if (
+                !isset($allowedRatings[$ratingId])
+                || !is_int($optionId)
+                || !in_array(
+                    $optionId,
+                    $allowedRatings[$ratingId],
+                    true
+                )
+            ) {
+                throw new LocalizedException(
+                    __('Invalid product rating option.')
+                );
+            }
+        }
+
+        $review->setNickname('Verified Customer');
+        $review->setTitle('Product rating');
+        $review->setDetail(trim($comment));
 
         $review->save();
 
