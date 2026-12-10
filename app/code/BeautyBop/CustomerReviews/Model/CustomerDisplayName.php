@@ -77,11 +77,14 @@ class CustomerDisplayName
             return '';
         }
 
-        $value = preg_replace(
-            "/[^\p{L}\p{M}\p{Zs}'’\-]/u",
-            '',
-            $value
-        ) ?? '';
+        if (
+            preg_match(
+                "/[^\p{L}\p{M}\p{Zs}'’\-]/u",
+                $value
+            ) !== 0
+        ) {
+            return '';
+        }
 
         $value = preg_replace(
             '/\p{Zs}+/u',
