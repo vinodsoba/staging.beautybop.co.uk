@@ -283,3 +283,82 @@
         font-size: 32px;
     }
 }
+
+/* Customer review submission */
+.bb-review-submit {
+    padding: 28px 20px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.bb-review-submit h2 {
+    margin-bottom: 12px;
+    color: #111827;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.bb-review-submit p {
+    margin-bottom: 12px;
+    color: #4b5563;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.bb-review-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    min-height: 52px;
+    padding: 14px 28px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #bf277c;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.bb-review-submit-button:hover:not(:disabled) {
+    background: #9d1e65;
+}
+
+.bb-review-submit-button:focus-visible {
+    outline: 2px solid #bf277c;
+    outline-offset: 4px;
+}
+
+.bb-review-submit-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.bb-review-submit p.bb-review-submit-help,
+.bb-review-submit p.bb-review-submit-security {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.bb-review-submit p.bb-review-submit-security {
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+    .bb-review-submit {
+        padding: 36px;
+    }
+
+    .bb-review-submit h2 {
+        font-size: 26px;
+    }
+}

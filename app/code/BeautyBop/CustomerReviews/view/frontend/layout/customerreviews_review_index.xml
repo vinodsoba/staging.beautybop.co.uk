@@ -30,7 +30,13 @@
             <block class="BeautyBop\CustomerReviews\Block\Review"
                    name="beautybop.customer.review.form"
                    template="BeautyBop_CustomerReviews::review.phtml"
-                   cacheable="false"/>
+                   cacheable="false">
+
+                <block class="Magento\Framework\View\Element\FormKey"
+                       name="beautybop.customer.review.formkey"
+                       as="review_formkey"/>
+
+            </block>
         </referenceContainer>
 
     </body>

@@ -45,6 +45,19 @@ $ratings = $block->getReviewRatings();
 
         </section>
 
+        <form
+            id="bb-customer-review-form"
+            method="post"
+            action="<?= $escaper->escapeUrl(
+                $block->getUrl(
+                    'customerreviews/review/submit',
+                    ['_secure' => true, '_nosid' => true]
+                )
+            ) ?>"
+        >
+
+            <?= $block->getChildHtml('review_formkey') ?>
+
         <div class="bb-review-grid">
 
         <!-- Product review -->
@@ -219,7 +232,6 @@ $ratings = $block->getReviewRatings();
                                             name="reviews[<?= $reviewItemId ?>][nickname]"
                                             placeholder="Enter your display name"
                                             maxlength="100"
-                                            required
                                         />
 
                                         <p class="bb-review-field-help">
@@ -242,7 +254,6 @@ $ratings = $block->getReviewRatings();
                                             name="reviews[<?= $reviewItemId ?>][title]"
                                             placeholder="e.g. Lovely fragrance"
                                             maxlength="255"
-                                            required
                                         />
 
                                     </div>
@@ -260,7 +271,6 @@ $ratings = $block->getReviewRatings();
                                             placeholder="Share your experience with this product..."
                                             rows="4"
                                             maxlength="5000"
-                                            required
                                         ></textarea>
 
                                     </div>
@@ -387,6 +397,37 @@ $ratings = $block->getReviewRatings();
         </section>
 
         </div>
+
+            <!-- Review submission -->
+            <section class="bb-review-submit">
+
+                <h2>Thank you for sharing your feedback</h2>
+
+                <p>
+                    You can review your purchase, our service or both.
+                </p>
+
+                <p class="bb-review-submit-help">
+                    Please complete all required fields and ratings
+                    for each review you choose to leave.
+                </p>
+
+                <button
+                    type="button"
+                    id="bb-review-submit-button"
+                    class="bb-review-submit-button"
+                    disabled
+                >
+                    Submit your review
+                </button>
+
+                <p class="bb-review-submit-security">
+                    Your feedback is submitted securely.
+                </p>
+
+            </section>
+
+        </form>
 
         <!-- Footer -->
         <footer class="text-center py-4">
