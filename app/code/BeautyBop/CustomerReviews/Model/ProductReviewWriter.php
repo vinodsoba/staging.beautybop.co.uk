@@ -24,7 +24,8 @@ class ProductReviewWriter
 
     public function save(
         array $data,
-        int $storeId
+        int $storeId,
+        string $displayName = CustomerDisplayName::ANONYMOUS_NAME
     ): int {
         $connection = $this->resourceConnection->getConnection();
 
@@ -131,7 +132,22 @@ class ProductReviewWriter
             }
         }
 
-        $review->setNickname('Verified Customer');
+        if (
+            !mb_check_encoding($displayName, 'UTF-8')
+            || trim($displayName) === ''
+            || mb_strlen($displayName, 'UTF-8') > 100
+            || preg_match('/\p{L}/u', $displayName) !== 1
+            || preg_match(
+                "/[^\p{L}\p{M} .'’\-]/u",
+                $displayName
+            ) !== 0
+        ) {
+            throw new LocalizedException(
+                __('Invalid review display name.')
+            );
+        }
+
+        $review->setNickname($displayName);
         $review->setTitle('Product rating');
         $review->setDetail(trim($comment));
 

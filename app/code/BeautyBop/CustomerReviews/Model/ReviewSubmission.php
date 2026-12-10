@@ -20,7 +20,8 @@ class ReviewSubmission
         private readonly ServiceReviewWriter $serviceReviewWriter,
         private readonly StoreManagerInterface $storeManager,
         private readonly OrderRepositoryInterface $orderRepository,
-        private readonly OrderEligibility $orderEligibility
+        private readonly OrderEligibility $orderEligibility,
+        private readonly CustomerDisplayName $customerDisplayName
     ) {
     }
 
@@ -89,6 +90,16 @@ class ReviewSubmission
 
             $validated = $this->validator->validate($data);
 
+            $displayName = CustomerDisplayName::ANONYMOUS_NAME;
+
+            if (!empty($validated['products'])) {
+                $displayName = $this->customerDisplayName
+                    ->getDisplayName(
+                        $order,
+                        $validated['display_preference'] !== 'named'
+                    );
+            }
+
             $productReviewIds = [];
             $serviceReviewId = null;
 
@@ -117,7 +128,8 @@ class ReviewSubmission
 
                 $reviewId = $this->productReviewWriter->save(
                     $product,
-                    $storeId
+                    $storeId,
+                    $displayName
                 );
 
                 $updated = $connection->update(

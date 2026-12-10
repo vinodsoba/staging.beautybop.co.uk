@@ -25,6 +25,8 @@ class ReviewSubmissionValidator
             );
         }
 
+        $displayPreference = $this->validateDisplayPreference($data);
+
         $products = $this->validateProducts($reviews);
         $serviceReview = $this->validateService($service);
 
@@ -36,8 +38,33 @@ class ReviewSubmissionValidator
 
         return [
             'products' => $products,
-            'service' => $serviceReview
+            'service' => $serviceReview,
+            'display_preference' => $displayPreference
         ];
+    }
+
+    private function validateDisplayPreference(array $data): string
+    {
+        if (!array_key_exists('display_preference', $data)) {
+            return 'anonymous';
+        }
+
+        $preference = $data['display_preference'];
+
+        if (
+            !is_string($preference)
+            || !in_array(
+                $preference,
+                ['named', 'anonymous'],
+                true
+            )
+        ) {
+            throw new LocalizedException(
+                __('Invalid review display preference.')
+            );
+        }
+
+        return $preference;
     }
 
     private function validateProducts(array $reviews): array
