@@ -39,11 +39,15 @@ class OrderEligibility
                 return false;
             }
 
+            // Exclude refunded physical products for the initial release.
+            if ((float) $item->getQtyRefunded() > 0) {
+                return false;
+            }
+
             $requiredQty = max(
                 0.0,
                 (float) $item->getQtyOrdered()
                 - (float) $item->getQtyCanceled()
-                - (float) $item->getQtyRefunded()
             );
 
             if ($requiredQty <= 0) {
