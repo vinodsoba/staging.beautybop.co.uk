@@ -167,6 +167,15 @@ $ratings = $block->getReviewRatings();
                                                 <?= $escaper->escapeHtml(
                                                     $rating['label']
                                                 ) ?>
+
+                                                <?php if ($rating['required']): ?>
+                                                    <span class="bb-review-required">*</span>
+                                                <?php else: ?>
+                                                    <span class="bb-review-field-help">
+                                                        (optional)
+                                                    </span>
+                                                <?php endif; ?>
+
                                             </legend>
 
                                             <div class="bb-review-stars">
@@ -221,48 +230,8 @@ $ratings = $block->getReviewRatings();
 
                                     <div class="bb-review-field">
 
-                                        <label for="review-nickname-<?= $reviewItemId ?>">
-                                            Display name
-                                            <span class="bb-review-required">*</span>
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            id="review-nickname-<?= $reviewItemId ?>"
-                                            name="reviews[<?= $reviewItemId ?>][nickname]"
-                                            placeholder="Enter your display name"
-                                            maxlength="100"
-                                        />
-
-                                        <p class="bb-review-field-help">
-                                            This name will appear alongside
-                                            your published review.
-                                        </p>
-
-                                    </div>
-
-                                    <div class="bb-review-field">
-
-                                        <label for="review-title-<?= $reviewItemId ?>">
-                                            Review title
-                                            <span class="bb-review-required">*</span>
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            id="review-title-<?= $reviewItemId ?>"
-                                            name="reviews[<?= $reviewItemId ?>][title]"
-                                            placeholder="e.g. Lovely fragrance"
-                                            maxlength="255"
-                                        />
-
-                                    </div>
-
-                                    <div class="bb-review-field">
-
                                         <label for="review-detail-<?= $reviewItemId ?>">
-                                            Your review
-                                            <span class="bb-review-required">*</span>
+                                            Your review (optional)
                                         </label>
 
                                         <textarea
@@ -272,6 +241,11 @@ $ratings = $block->getReviewRatings();
                                             rows="4"
                                             maxlength="5000"
                                         ></textarea>
+
+                                        <p class="bb-review-field-help">
+                                            Your product review will appear as
+                                            Verified Customer if approved.
+                                        </p>
 
                                     </div>
 
@@ -319,63 +293,12 @@ $ratings = $block->getReviewRatings();
                 Help us improve your BeautyBop shopping experience.
             </p>
 
-            <?php
-            $serviceRatings = [
-                'overall_rating' => 'Overall Shopping Experience',
-                'service_rating' => 'Customer Service',
-                'delivery_rating' => 'Delivery Experience'
-            ];
-            ?>
-
-            <div class="bb-review-ratings">
-
-                <?php foreach ($serviceRatings as $field => $label): ?>
-
-                    <fieldset class="bb-review-rating-group">
-
-                        <legend class="bb-review-rating-label">
-                            <?= $escaper->escapeHtml($label) ?>
-                        </legend>
-
-                        <div class="bb-review-stars">
-
-                            <?php for ($star = 5; $star >= 1; $star--): ?>
-
-                                <?php
-                                $inputId = 'service-' . $field . '-' . $star;
-                                ?>
-
-                                <input
-                                    type="radio"
-                                    id="<?= $escaper->escapeHtmlAttr($inputId) ?>"
-                                    name="service[<?= $escaper->escapeHtmlAttr($field) ?>]"
-                                    value="<?= (int) $star ?>"
-                                />
-
-                                <label
-                                    for="<?= $escaper->escapeHtmlAttr($inputId) ?>"
-                                    title="<?= (int) $star ?> out of 5 stars"
-                                    aria-label="<?= (int) $star ?> out of 5 stars"
-                                >
-                                    <span aria-hidden="true">&#9733;</span>
-                                </label>
-
-                            <?php endfor; ?>
-
-                        </div>
-
-                    </fieldset>
-
-                <?php endforeach; ?>
-
-            </div>
-
             <div class="bb-review-fields">
 
                 <div class="bb-review-field">
 
                     <label for="service-review-comment">
-                        Additional feedback (optional)
+                        Your feedback (optional)
                     </label>
 
                     <textarea
@@ -408,8 +331,9 @@ $ratings = $block->getReviewRatings();
                 </p>
 
                 <p class="bb-review-submit-help">
-                    Please complete all required fields and ratings
-                    for each review you choose to leave.
+                    Please select an overall product rating for
+                    each product you choose to review.
+                    All other feedback is optional.
                 </p>
 
                 <button
