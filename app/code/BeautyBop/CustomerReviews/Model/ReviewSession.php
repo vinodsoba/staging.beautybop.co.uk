@@ -73,7 +73,8 @@ class ReviewSession
     }
 
     public function getAuthorisedRequest(
-        int $storeId
+        int $storeId,
+        bool $forUpdate = false
     ): ?array {
         $authorisation = $this->session->getData(
             self::SESSION_KEY
@@ -91,6 +92,12 @@ class ReviewSession
 
         $connection = $this->resourceConnection->getConnection();
 
+        if ($forUpdate && $connection->getTransactionLevel() < 1) {
+            throw new \LogicException(
+                'Review invitation locking requires an active transaction.'
+            );
+        }
+
         $table = $this->resourceConnection->getTableName(
             'beautybop_review_request'
         );
@@ -104,6 +111,7 @@ class ReviewSession
                 )
                 ->where('store_id = ?', $storeId)
                 ->limit(1)
+                ->forUpdate($forUpdate)
         );
 
         if (!$request ||
