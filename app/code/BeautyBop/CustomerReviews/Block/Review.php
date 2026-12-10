@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace BeautyBop\CustomerReviews\Block;
 
+use BeautyBop\CustomerReviews\Model\CustomerDisplayName;
+use BeautyBop\CustomerReviews\Model\ReviewSession;
+use BeautyBop\CustomerReviews\Model\OrderEligibility;
+use Magento\Sales\Api\OrderRepositoryInterface;
+use Magento\Sales\Model\Order;
 use BeautyBop\CustomerReviews\Model\ReviewProducts;
 use BeautyBop\CustomerReviews\Model\ReviewRatings;
 use Magento\Catalog\Api\ProductRepositoryInterface;
@@ -30,6 +35,10 @@ class Review extends Template
         ProductRepositoryInterface $productRepository,
         Image $imageHelper,
         StoreManagerInterface $storeManager,
+        private readonly ReviewSession $reviewSession,
+        private readonly CustomerDisplayName $customerDisplayName,
+        private readonly OrderRepositoryInterface $orderRepository,
+        private readonly OrderEligibility $orderEligibility,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -39,6 +48,50 @@ class Review extends Template
         $this->productRepository = $productRepository;
         $this->imageHelper = $imageHelper;
         $this->storeManager = $storeManager;
+    }
+
+    public function getCustomerReviewDisplayName(): string
+    {
+        $anonymousName = CustomerDisplayName::ANONYMOUS_NAME;
+
+        $storeId = (int) $this->storeManager
+            ->getStore()
+            ->getId();
+
+        if ($storeId <= 0) {
+            return $anonymousName;
+        }
+
+        $request = $this->reviewSession
+            ->getAuthorisedRequest($storeId);
+
+        if ($request === null) {
+            return $anonymousName;
+        }
+
+        $orderId = (int) ($request['order_id'] ?? 0);
+
+        if ($orderId <= 0) {
+            return $anonymousName;
+        }
+
+        try {
+            $order = $this->orderRepository->get($orderId);
+
+            if (
+                !$order instanceof Order
+                || (int) $order->getStoreId() !== $storeId
+                || !$this->orderEligibility->isEligible($order)
+            ) {
+                return $anonymousName;
+            }
+
+            return $this->customerDisplayName
+                ->getDisplayName($order, false);
+
+        } catch (NoSuchEntityException $exception) {
+            return $anonymousName;
+        }
     }
 
     public function getReviewRatings(): array

@@ -4,6 +4,16 @@
 
 $products = $block->getReviewProducts();
 $ratings = $block->getReviewRatings();
+$displayName = !empty($products) && !empty($ratings)
+    ? $block->getCustomerReviewDisplayName()
+    : 'Verified Customer';
+
+$hasReviewableProducts = !empty($ratings)
+    && !empty(array_filter(
+        $products,
+        static fn(array $product): bool =>
+            !empty($product['catalogue_available'])
+    ));
 ?>
 <div class="min-h-screen bg-gray-50 py-8 px-4 sm:py-12">
 
@@ -244,7 +254,7 @@ $ratings = $block->getReviewRatings();
 
                                         <p class="bb-review-field-help">
                                             Your product review will appear as
-                                            Verified Customer if approved.
+                                            your chosen display name if approved.
                                         </p>
 
                                     </div>
@@ -320,6 +330,58 @@ $ratings = $block->getReviewRatings();
         </section>
 
         </div>
+
+            <!-- Customer display name -->
+            <?php if ($hasReviewableProducts): ?>
+
+                <section class="bb-review-display-name">
+
+                    <fieldset>
+
+                        <legend>Your display name</legend>
+
+                        <p class="bb-review-display-intro">
+                            Choose how your name will appear
+                            alongside your product review.
+                        </p>
+
+                        <?php if ($displayName !== 'Verified Customer'): ?>
+
+                            <label class="bb-review-display-option">
+                                <input
+                                    type="radio"
+                                    name="display_preference"
+                                    value="named"
+                                />
+                                <span>
+                                    <?= $escaper->escapeHtml($displayName) ?>
+                                </span>
+                            </label>
+
+                        <?php endif; ?>
+
+                        <label class="bb-review-display-option">
+                            <input
+                                type="radio"
+                                name="display_preference"
+                                value="anonymous"
+                                checked
+                            />
+                            <span>
+                                Verified Customer (anonymous)
+                            </span>
+                        </label>
+
+                        <p class="bb-review-display-privacy">
+                            Your full name and email address are not
+                            included in your public reviewer name.
+                        </p>
+
+                    </fieldset>
+
+                </section>
+
+            <?php endif; ?>
 
             <!-- Review submission -->
             <section class="bb-review-submit">
