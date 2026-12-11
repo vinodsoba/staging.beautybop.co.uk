@@ -6,6 +6,7 @@
     <head>
         <title>Review Your Purchase | BeautyBop</title>
         <meta name="robots" content="NOINDEX,NOFOLLOW"/>
+        <script src="BeautyBop_CustomerReviews::js/review-submit.js"/>
     </head>
 
     <body>

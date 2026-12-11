@@ -455,3 +455,155 @@
         font-size: 16px;
     }
 }
+
+/* Customer review submission feedback */
+.bb-review-feedback {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    margin: 20px auto 8px;
+    padding: 16px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Validation warning */
+.bb-review-feedback[data-state="warning"] {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+/* Submission in progress */
+.bb-review-feedback[data-state="loading"] {
+    background: #fdf2f8;
+    border-color: #fbcfe8;
+    color: #9d174d;
+}
+
+/* Successful submission */
+.bb-review-feedback[data-state="success"] {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+/* Submission error */
+.bb-review-feedback[data-state="error"] {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.bb-review-feedback:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Respect hidden submission elements */
+.bb-review-feedback[hidden],
+.bb-review-submit-button[hidden],
+#bb-service-review-section[hidden] {
+    display: none !important;
+}
+
+/* Disabled review controls */
+.bb-review-stars input:disabled + label {
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.bb-review-display-option:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.bb-review-field textarea:disabled {
+    background: #f9fafb;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+/* Submission loading indicator */
+#bb-customer-review-form[aria-busy="true"]
+.bb-review-submit-button {
+    gap: 10px;
+    cursor: wait;
+}
+
+#bb-customer-review-form[aria-busy="true"]
+.bb-review-submit-button::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: bb-review-spinner 0.8s linear infinite;
+}
+
+@keyframes bb-review-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (min-width: 1024px) {
+    .bb-review-feedback {
+        padding: 18px 24px;
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bb-customer-review-form[aria-busy="true"]
+    .bb-review-submit-button::before {
+        animation: none;
+    }
+
+    .bb-review-submit-button {
+        transition: none;
+    }
+}
+
+/* Previously submitted service feedback */
+.bb-review-service-received {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.bb-review-service-received-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.bb-review-service-received-heading svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.bb-review-service-received p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bb-review-service-received p:last-child {
+    margin-bottom: 0;
+}

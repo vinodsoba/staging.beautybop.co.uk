@@ -6,6 +6,7 @@ namespace BeautyBop\CustomerReviews\Block;
 
 use BeautyBop\CustomerReviews\Model\CustomerDisplayName;
 use BeautyBop\CustomerReviews\Model\ReviewSession;
+use BeautyBop\CustomerReviews\Model\ServiceReviewStatus;
 use BeautyBop\CustomerReviews\Model\OrderEligibility;
 use Magento\Sales\Api\OrderRepositoryInterface;
 use Magento\Sales\Model\Order;
@@ -39,6 +40,7 @@ class Review extends Template
         private readonly CustomerDisplayName $customerDisplayName,
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly OrderEligibility $orderEligibility,
+        private readonly ServiceReviewStatus $serviceReviewStatus,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -92,6 +94,11 @@ class Review extends Template
         } catch (NoSuchEntityException $exception) {
             return $anonymousName;
         }
+    }
+
+    public function getServiceReviewStatus(): string
+    {
+        return $this->serviceReviewStatus->getStatus();
     }
 
     public function getReviewRatings(): array
