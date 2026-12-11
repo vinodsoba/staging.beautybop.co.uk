@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BeautyBop\CustomerReviews\Controller\Review;
 
+use BeautyBop\CustomerReviews\Model\ReviewCompletionSession;
 use BeautyBop\CustomerReviews\Model\ReviewSession;
 use BeautyBop\CustomerReviews\Model\ReviewSubmission;
 use Magento\Framework\App\Action\HttpPostActionInterface;
@@ -22,6 +23,7 @@ class Submit implements HttpPostActionInterface
         private readonly Validator $formKeyValidator,
         private readonly StoreManagerInterface $storeManager,
         private readonly ReviewSession $reviewSession,
+        private readonly ReviewCompletionSession $reviewCompletionSession,
         private readonly ReviewSubmission $reviewSubmission,
         private readonly LoggerInterface $logger
     ) {
@@ -127,6 +129,40 @@ class Submit implements HttpPostActionInterface
             );
         }
 
+        // The review transaction has already completed.
+        $confirmationAvailable = false;
+        $confirmationUrl = null;
+
+        if ($submission['completed'] === true) {
+            try {
+                $confirmationAvailable = $this
+                    ->reviewCompletionSession
+                    ->authorise($storeId);
+
+                if ($confirmationAvailable) {
+                    $confirmationUrl = $this->storeManager
+                        ->getStore()
+                        ->getUrl(
+                            'customerreviews/review/success',
+                            [
+                                '_secure' => true,
+                                '_nosid' => true
+                            ]
+                        );
+                }
+
+                $this->reviewSession->clear();
+
+            } catch (\Throwable $exception) {
+                $this->logger->warning(
+                    'BeautyBop review confirmation authorisation failed.',
+                    [
+                        'exception_type' => get_class($exception)
+                    ]
+                );
+            }
+        }
+
         return $this->respond(
             200,
             [
@@ -140,7 +176,11 @@ class Submit implements HttpPostActionInterface
                 'remaining_products' =>
                     $submission['remaining_products'],
                 'completed' =>
-                    $submission['completed']
+                    $submission['completed'],
+                'confirmation_available' =>
+                    $confirmationAvailable && $confirmationUrl !== null,
+                'confirmation_url' =>
+                    $confirmationUrl
             ]
         );
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BeautyBop\CustomerReviews\Controller\Review;
 
+use BeautyBop\CustomerReviews\Model\ReviewCompletionSession;
 use BeautyBop\CustomerReviews\Model\ReviewSession;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\App\Request\Http;
@@ -22,6 +23,7 @@ class Authorise implements HttpPostActionInterface
     private UrlInterface $urlBuilder;
     private StoreManagerInterface $storeManager;
     private ReviewSession $reviewSession;
+    private ReviewCompletionSession $reviewCompletionSession;
 
     public function __construct(
         Http $request,
@@ -30,7 +32,8 @@ class Authorise implements HttpPostActionInterface
         Validator $formKeyValidator,
         UrlInterface $urlBuilder,
         StoreManagerInterface $storeManager,
-        ReviewSession $reviewSession
+        ReviewSession $reviewSession,
+        ReviewCompletionSession $reviewCompletionSession
     ) {
         $this->request = $request;
         $this->redirectFactory = $redirectFactory;
@@ -39,6 +42,7 @@ class Authorise implements HttpPostActionInterface
         $this->urlBuilder = $urlBuilder;
         $this->storeManager = $storeManager;
         $this->reviewSession = $reviewSession;
+        $this->reviewCompletionSession = $reviewCompletionSession;
     }
 
     public function execute()
@@ -89,6 +93,9 @@ class Authorise implements HttpPostActionInterface
         )) {
             return $this->forbidden();
         }
+
+        // A new valid invitation starts a fresh review journey.
+        $this->reviewCompletionSession->clear();
 
         return $result;
     }

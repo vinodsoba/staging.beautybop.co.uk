@@ -256,6 +256,41 @@
                     }
 
                     feedback.focus();
+
+                    // Redirect only after a confirmed successful submission.
+                    if (
+                        result.completed === true &&
+                        result.confirmation_available === true &&
+                        typeof result.confirmation_url === 'string' &&
+                        result.confirmation_url.trim() !== ''
+                    ) {
+                        try {
+                            const confirmationUrl = new URL(
+                                result.confirmation_url,
+                                window.location.origin
+                            );
+
+                            if (
+                                confirmationUrl.origin === window.location.origin &&
+                                confirmationUrl.protocol === 'https:' &&
+                                confirmationUrl.username === '' &&
+                                confirmationUrl.password === '' &&
+                                confirmationUrl.search === '' &&
+                                confirmationUrl.hash === '' &&
+                                /\/customerreviews\/review\/success\/?$/.test(
+                                    confirmationUrl.pathname
+                                )
+                            ) {
+                                window.location.replace(
+                                    confirmationUrl.href
+                                );
+                            }
+                        } catch (redirectError) {
+                            // Feedback is already saved.
+                            // Keep the existing success message visible.
+                        }
+                    }
+
                     return;
                 }
 

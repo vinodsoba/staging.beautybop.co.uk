@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
+      layout="1column">
+
+    <head>
+        <title>Thank You for Your Feedback | BeautyBop</title>
+        <meta name="robots" content="NOINDEX,NOFOLLOW"/>
+    </head>
+
+    <body>
+
+        <!-- Remove standard BeautyBop navigation -->
+        <referenceBlock name="free.shipping.bar" remove="true"/>
+        <referenceBlock name="header.row.two" remove="true"/>
+        <referenceBlock name="bb.mobile.menu" remove="true"/>
+        <referenceBlock name="custom.footer" remove="true"/>
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceBlock name="breadcrumbs" remove="true"/>
+
+        <!-- Remove unused customer authentication popup -->
+        <referenceBlock name="authentication-popup" remove="true"/>
+
+        <referenceContainer name="header.container" remove="true"/>
+        <referenceContainer name="footer-container" remove="true"/>
+        <referenceContainer name="page.flex.wrapper" remove="true"/>
+
+        <!-- Customer review confirmation page -->
+        <referenceContainer name="content">
+
+            <block class="Magento\Framework\View\Element\Template"
+                   name="beautybop.customer.review.success"
+                   template="BeautyBop_CustomerReviews::success.phtml"
+                   cacheable="false"/>
+
+        </referenceContainer>
+
+    </body>
+</page>
